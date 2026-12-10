@@ -1,0 +1,84 @@
+@import "tailwindcss";
+@import "@fontsource-variable/newsreader";
+@import "@fontsource-variable/hanken-grotesk";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f7f4ec;
+  --surface: #eee8d8;
+  --surface-2: #e2d9c3;
+  --fg: #272a1f;
+  --muted: #5a5846;
+  --line: #d4cab1;
+  --accent: #2e4636;
+  --accent-fg: #f7f4ec;
+  --accent-text: #2e4636;
+  --warm: #87582a;
+  --focus: #87582a;
+  color-scheme: light;
+}
+.dark {
+  --bg: #1a1c15;
+  --surface: #23261b;
+  --surface-2: #2d3123;
+  --fg: #ece6d4;
+  --muted: #b4ae98;
+  --line: #3c4030;
+  --accent: #b9c5a1;
+  --accent-fg: #1a1c15;
+  --accent-text: #b9c5a1;
+  --warm: #d6a56e;
+  --focus: #d6a56e;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-text: var(--accent-text);
+  --color-warm: var(--warm);
+  --font-serif: "Newsreader Variable", Georgia, "Times New Roman", serif;
+  --font-sans: "Hanken Grotesk Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-bg text-fg font-sans antialiased; overflow-x: clip; line-height: 1.6; }
+  h1, h2, h3 { @apply font-serif; font-weight: 500; letter-spacing: -0.015em; line-height: 1.12; text-wrap: balance; }
+  h1 { font-size: clamp(2.6rem, 6.4vw, 4.9rem); line-height: 1.02; letter-spacing: -0.025em; }
+  h2 { font-size: clamp(1.9rem, 4vw, 2.9rem); }
+  h3 { font-size: 1.35rem; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+  ::selection { background: var(--accent); color: var(--accent-fg); }
+}
+
+@layer components {
+  .wrap { max-width: 72rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
+  .section { padding-block: clamp(4rem, 9vw, 7.5rem); scroll-margin-top: 4rem; }
+  .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-6 font-medium transition-colors; }
+  .btn-primary { @apply bg-accent text-accent-fg hover:opacity-90; }
+  .btn-ghost { @apply border border-line text-fg hover:bg-surface; }
+  .placeholder-mark { outline: 1.5px dashed var(--warm); outline-offset: 3px; border-radius: 3px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .carousel-track { scroll-behavior: smooth; }
+  .reveal-hidden, .reveal-shown { transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal-hidden { opacity: 0; transform: translateY(14px); }
+  .theme-anim, .theme-anim * { transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+.carousel-track { scrollbar-width: none; }
+.carousel-track::-webkit-scrollbar { display: none; }
